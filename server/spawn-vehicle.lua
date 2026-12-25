@@ -19,6 +19,7 @@ end
 local function setVehicleStateToOut(vehicleId, vehicle, modelName)
     local depotPrice = Config.calculateImpoundFee(vehicleId, modelName) or 0
     return exports.qbx_vehicles:SaveVehicle(vehicle, {
+        vehicleId = vehicleId,
         state = VehicleState.OUT,
         depotPrice = depotPrice
     })
