@@ -89,10 +89,22 @@ end
 
 exports('SetVehicleDepotPrice', setVehicleDepotPrice)
 
+---@param plate string
+---@return string
+local function normalizePlate(plate)
+    return plate:match('^%s*(.-)%s*$'):upper()
+end
+
+---@param plate? string
+---@return boolean?
 function FindPlateOnServer(plate)
+    if type(plate) ~= 'string' then return end
+
+    -- The game adds spaces to short plates, but they are stored without them
+    plate = normalizePlate(plate)
     local vehicles = GetAllVehicles()
     for i = 1, #vehicles do
-        if plate == GetVehicleNumberPlateText(vehicles[i]) then
+        if plate == normalizePlate(GetVehicleNumberPlateText(vehicles[i])) then
             return true
         end
     end
@@ -259,12 +271,6 @@ local function isNearGarageDropPoint(vehicle, garage)
         end
     end
     return false
-end
-
----@param plate string
----@return string
-local function normalizePlate(plate)
-    return plate:match('^%s*(.-)%s*$'):upper()
 end
 
 ---@param props any
