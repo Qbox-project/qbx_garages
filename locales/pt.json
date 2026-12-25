@@ -8,7 +8,9 @@
         "not_correct_type": "Não podes armazenar este tipo de veículo aqui",
         "not_enough": "Dinheiro insuficiente",
         "vehicle_occupied": "Não podes armazenar este veículo, pois este não está vazio",
-        "in_vehicle": "Já está num veículo..."
+        "in_vehicle": "Já está num veículo...",
+        "spawn_failed": "Algo correu mal ao gerar o veículo",
+        "spawn_in_progress": "Aguarda enquanto o teu veículo é entregue..."
     },
     "success": {
         "vehicle_parked": "Veículo armazenado"
@@ -25,6 +27,9 @@
     "info": {
         "car_e": "E - Abrir garagem",
         "park_e": "E - Armazenar veículo",
-        "impound_e": "E - Abrir depósito"
+        "impound_e": "E - Abrir depósito",
+        "car_radial": "Garagem",
+        "park_radial": "Armazenar",
+        "impound_radial": "Depósito"
     }
 }

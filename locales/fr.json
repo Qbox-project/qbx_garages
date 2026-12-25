@@ -8,7 +8,9 @@
         "not_correct_type": "Vous ne pouvez pas stocker ce type de véhicule ici",
         "not_enough": "Pas assez d'argent",
         "vehicle_occupied": "Vous ne pouvez pas stocker ce véhicule car il n'est pas vide",
-        "in_vehicle": "Vous êtes déjà dans un véhicule..."
+        "in_vehicle": "Vous êtes déjà dans un véhicule...",
+        "spawn_failed": "Un problème est survenu lors de l'apparition du véhicule",
+        "spawn_in_progress": "Veuillez patienter, votre véhicule est en cours de livraison..."
     },
     "success": {
         "vehicle_parked": "Véhicule stocké"
@@ -25,6 +27,9 @@
     "info": {
         "car_e": "E - Ouvrir le garage",
         "park_e": "E - Stocker le véhicule",
-        "impound_e": "E - Ouvrir la fourrière"
+        "impound_e": "E - Ouvrir la fourrière",
+        "car_radial": "Garage",
+        "park_radial": "Stocker",
+        "impound_radial": "Fourrière"
     }
 }

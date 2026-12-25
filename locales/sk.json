@@ -8,7 +8,9 @@
         "not_correct_type": "Tento typ vozidla sa tu nedá uložiť",
         "not_enough": "Nedostatok peňazí",
         "vehicle_occupied": "Toto vozidlo nemôžete uložiť, pretože nie je prázdne",
-        "in_vehicle": "Už ste vo vozidle..."
+        "in_vehicle": "Už ste vo vozidle...",
+        "spawn_failed": "Pri vytváraní vozidla sa niečo pokazilo",
+        "spawn_in_progress": "Počkajte prosím, vaše vozidlo sa pristavuje..."
     },
     "success": {
         "vehicle_parked": "Vozidlo bolo uložené"
@@ -25,6 +27,9 @@
     "info": {
         "car_e": "E - Otvoriť garáž",
         "park_e": "E - Uložiť vozidlo",
-        "impound_e": "E - Otvoriť odťahovú službu"
+        "impound_e": "E - Otvoriť odťahovú službu",
+        "car_radial": "Garáž",
+        "park_radial": "Zaparkovať",
+        "impound_radial": "Odťahová služba"
     }
 }

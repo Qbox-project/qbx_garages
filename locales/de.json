@@ -8,7 +8,9 @@
         "not_correct_type": "Sie können diesen Fahrzeugtyp hier nicht lagern",
         "not_enough": "Nicht genug Geld",
         "vehicle_occupied": "Sie können dieses Fahrzeug nicht lagern, da es nicht leer ist",
-        "in_vehicle": "Sie sind bereits in einem Fahrzeug..."
+        "in_vehicle": "Sie sind bereits in einem Fahrzeug...",
+        "spawn_failed": "Beim Spawnen des Fahrzeugs ist etwas schiefgelaufen",
+        "spawn_in_progress": "Bitte warten Sie, bis Ihr Fahrzeug bereitgestellt wird..."
     },
     "success": {
         "vehicle_parked": "Fahrzeug gespeichert"
@@ -25,6 +27,9 @@
     "info": {
         "car_e": "E - Garage öffnen",
         "park_e": "E - Fahrzeug speichern",
-        "impound_e": "E - Abschlepphof öffnen"
+        "impound_e": "E - Abschlepphof öffnen",
+        "car_radial": "Garage",
+        "park_radial": "Einparken",
+        "impound_radial": "Abschlepphof"
     }
 }

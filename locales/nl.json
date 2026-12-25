@@ -27,6 +27,9 @@
     "info": {
         "car_e": "E - Garage openen",
         "park_e": "E - Voertuig opslaan",
-        "impound_e": "E - Inbeslagname openen"
+        "impound_e": "E - Inbeslagname openen",
+        "car_radial": "Garage",
+        "park_radial": "Parkeren",
+        "impound_radial": "Inbeslagname"
     }
 }
