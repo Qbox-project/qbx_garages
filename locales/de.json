@@ -1,5 +1,6 @@
 {
     "error": {
+        "no_space": "Der Platz ist durch ein anderes Fahrzeug belegt.",
         "no_access": "Sie haben keinen Zugang zu dieser Garage",
         "no_vehicles": "Sie haben derzeit keine Fahrzeuge an diesem Standort...",
         "not_impound": "Ihr Fahrzeug befindet sich nicht im Abschlepphof",

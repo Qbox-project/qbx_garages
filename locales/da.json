@@ -1,5 +1,6 @@
 {
     "error": {
+        "no_space": "Pladsen er optaget af et andet køretøj.",
         "no_access": "Du har ikke adgang til denne garage",
         "no_vehicles": "Du har i øjeblikket ingen køretøjer på denne placering...",
         "not_impound": "Dit køretøj er ikke på motorvejen",

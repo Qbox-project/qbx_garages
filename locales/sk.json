@@ -1,5 +1,6 @@
 {
     "error": {
+        "no_space": "Miesto je obsadené iným vozidlom.",
         "no_access": "Nemáte prístup do tejto garáže",
         "no_vehicles": "V tejto lokalite momentálne nemáte žiadne vozidlá...",
         "not_impound": "Vaše vozidlo nie je v odťahovej službe",

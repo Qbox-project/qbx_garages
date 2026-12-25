@@ -1,5 +1,6 @@
 {
     "error": {
+        "no_space": "Otro vehículo está ocupando el espacio.",
         "no_access": "No tienes acceso a este garaje",
         "no_vehicles": "Actualmente no tienes vehículos en esta ubicación...",
         "not_impound": "Tu vehículo no está en el depósito",

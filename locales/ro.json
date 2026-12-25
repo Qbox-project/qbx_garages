@@ -1,5 +1,6 @@
 {
     "error": {
+        "no_space": "Locul este ocupat de un alt vehicul.",
         "no_access": "Nu aveți acces la acest garaj",
         "no_vehicles": "În prezent, nu aveți vehicule în această locație...",
         "not_impound": "Vehiculul dvs. nu este în parcare",

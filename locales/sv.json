@@ -1,5 +1,6 @@
 {
     "error": {
+        "no_space": "Platsen är upptagen av ett annat fordon.",
         "no_access": "Du har inte tillgång till detta garage",
         "no_vehicles": "Du har för närvarande inga fordon på denna plats...",
         "not_impound": "Ditt fordon är inte på bilupplaget",
