@@ -255,6 +255,8 @@ local function parkVehicle(vehicle, garageName)
         local parked = lib.callback.await('qbx_garages:server:parkVehicle', false, NetworkGetNetworkIdFromEntity(vehicle), lib.getVehicleProperties(vehicle), garageName)
         if parked then
             exports.qbx_core:Notify(locale('success.vehicle_parked'), 'primary', 4500)
+        else
+            exports.qbx_core:Notify(locale('error.not_owned'), 'error', 5000)
         end
     else
         exports.qbx_core:Notify(locale('error.vehicle_occupied'), 'error', 3500)
