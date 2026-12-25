@@ -276,6 +276,7 @@ local function checkCanAccess(garage)
 end
 
 local activeRadialItems = {}
+local isSelecting = false
 
 ---@type table<string, { zones: CZone[], blips: integer[] }>
 local createdGarages = {}
@@ -360,7 +361,14 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
                 onExit = clearInteraction,
                 inside = function()
                     updateInteraction()
-                    if not useRadial and IsControlJustReleased(0, 38) then selectAction() end
+                    if useRadial or isSelecting or not IsControlJustReleased(0, 38) then return end
+
+                    isSelecting = true
+                    Citizen.CreateThreadNow(function()
+                        local success, result = pcall(selectAction)
+                        isSelecting = false
+                        assert(success, result)
+                    end)
                 end,
                 debug = config.debugPoly,
             })
