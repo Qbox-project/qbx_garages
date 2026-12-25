@@ -286,6 +286,13 @@ AddEventHandler('onResourceStop', function(resource)
     for id in pairs(activeRadialItems) do lib.removeRadialItem(id) end
 end)
 
+-- ox_lib 3.28.0 to 3.30.7 stops all zones when one is removed while it handles an exit
+---@param zone CZone
+local function removeZoneLater(zone)
+    zone.inside = function() end
+    SetTimeout(0, function() zone:remove() end)
+end
+
 ---@param garageName string
 ---@param garage GarageConfig
 ---@param accessPoint AccessPoint
@@ -394,7 +401,7 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
             onExit = function()
                 if coordsZone then
                     coordsZone.onExit()
-                    coordsZone:remove()
+                    removeZoneLater(coordsZone)
                     coordsZone = nil
                 end
             end,
@@ -414,7 +421,7 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
                 onExit = function()
                     if dropZone then
                         dropZone.onExit()
-                        dropZone:remove()
+                        removeZoneLater(dropZone)
                         dropZone = nil
                     end
                 end,
