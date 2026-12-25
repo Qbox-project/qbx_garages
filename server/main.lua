@@ -207,11 +207,22 @@ lib.callback.register('qbx_garages:server:getGarageVehicles', function(source, g
     return toSend
 end)
 
----@param source number
----@param vehicleId string
----@param garageName string
+---@param playerVehicle PlayerVehicle
+---@param vehicle number
 ---@return boolean
-local function isParkable(source, vehicleId, garageName)
+local function hasStoredPlate(playerVehicle, vehicle)
+    local plate = GetVehicleNumberPlateText(vehicle)
+    local storedPlate = playerVehicle.props?.plate
+    return type(storedPlate) == 'string' and normalizePlate(storedPlate) == normalizePlate(plate)
+        or exports.qbx_vehicles:GetVehicleIdByPlate(plate) == playerVehicle.id
+end
+
+---@param source number
+---@param vehicleId integer?
+---@param garageName string
+---@param vehicle number
+---@return boolean
+local function isParkable(source, vehicleId, garageName, vehicle)
     local garage = Garages[garageName]
     --- DEPOTS are only for retrieving, not storing
     if not garage or garage.type == GarageType.DEPOT then return false end
@@ -228,10 +239,9 @@ local function isParkable(source, vehicleId, garageName)
     if getVehicleType(playerVehicle) ~= garage.vehicleType then
         return false
     end
-    if not garage.shared then
-        if playerVehicle.citizenid ~= player.PlayerData.citizenid then
-            return false
-        end
+    if playerVehicle.citizenid ~= player.PlayerData.citizenid then
+        -- The ID can come from a client, so it does not prove that this is the stored vehicle
+        return garage.shared and hasStoredPlate(playerVehicle, vehicle) or false
     end
     return true
 end
@@ -292,7 +302,7 @@ lib.callback.register('qbx_garages:server:isParkable', function(source, garage, 
     if not vehicle or not garageConfig or not isNearGarageDropPoint(vehicle, garageConfig) then return false end
 
     local vehicleId = getVehicleId(vehicle)
-    if not isParkable(source, vehicleId, garage) then return false end
+    if not isParkable(source, vehicleId, garage, vehicle) then return false end
     parkingAuthorizations[source] = {vehicle = vehicle, garage = garage, expires = os.time() + 15}
     return true
 end)
@@ -318,7 +328,7 @@ lib.callback.register('qbx_garages:server:parkVehicle', function(source, netId, 
     parkingVehicles[vehicle] = true
     local success, parked = pcall(function()
         local vehicleId = getVehicleId(vehicle)
-        if not isParkable(source, vehicleId, garage) then return false end
+        if not isParkable(source, vehicleId, garage, vehicle) then return false end
         if not GaragesHooks('parkVehicle', {source = source, vehicleId = vehicleId, vehicle = vehicle, garageName = garage}) then return false end
 
         local saved = exports.qbx_vehicles:SaveVehicle(vehicle, {
