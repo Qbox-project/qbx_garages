@@ -334,6 +334,15 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
                 end
             end
 
+            local function runAction()
+                if isSelecting then return end
+
+                isSelecting = true
+                local success, result = pcall(selectAction)
+                isSelecting = false
+                assert(success, result)
+            end
+
             local function clearInteraction()
                 if useRadial then
                     CreateThread(function() lib.removeRadialItem(id) end)
@@ -357,7 +366,7 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
                             id = id,
                             label = locale('info.' .. action .. '_radial'),
                             icon = action == 'park' and 'square-parking' or 'warehouse',
-                            onSelect = selectAction,
+                            onSelect = runAction,
                         })
                     end)
                 else
@@ -372,14 +381,9 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
                 onExit = clearInteraction,
                 inside = function()
                     updateInteraction()
-                    if useRadial or isSelecting or not IsControlJustReleased(0, 38) then return end
+                    if useRadial or not IsControlJustReleased(0, 38) then return end
 
-                    isSelecting = true
-                    Citizen.CreateThreadNow(function()
-                        local success, result = pcall(selectAction)
-                        isSelecting = false
-                        assert(success, result)
-                    end)
+                    Citizen.CreateThreadNow(runAction)
                 end,
                 debug = config.debugPoly,
             })
