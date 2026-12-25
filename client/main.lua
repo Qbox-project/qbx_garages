@@ -277,6 +277,9 @@ end
 
 local activeRadialItems = {}
 
+---@type table<string, { zones: CZone[], blips: integer[] }>
+local createdGarages = {}
+
 AddEventHandler('onResourceStop', function(resource)
     if resource ~= cache.resource then return end
     for id in pairs(activeRadialItems) do lib.removeRadialItem(id) end
@@ -287,7 +290,10 @@ end)
 ---@param accessPoint AccessPoint
 ---@param accessPointIndex integer
 local function createZones(garageName, garage, accessPoint, accessPointIndex)
+    local created = createdGarages[garageName]
     CreateThread(function()
+        if createdGarages[garageName] ~= created then return end
+
         accessPoint.dropPoint = accessPoint.dropPoint or accessPoint.spawn
         local drawRadius = accessPoint.drawRadius or 60
         local dropDrawRadius = accessPoint.dropDrawRadius or 60
@@ -369,7 +375,7 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
             if coordsZone then return end
             coordsZone = createInteractionZone(accessPoint.coords, useRadius, false)
         end
-        lib.zones.sphere({
+        created.zones[#created.zones + 1] = lib.zones.sphere({
             coords = accessPoint.coords,
             radius = drawRadius,
             onEnter = function()
@@ -389,7 +395,7 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
         })
 
         if accessPoint.dropPoint and garage.type ~= GarageType.DEPOT then
-            lib.zones.sphere({
+            created.zones[#created.zones + 1] = lib.zones.sphere({
                 coords = accessPoint.dropPoint,
                 radius = dropDrawRadius,
                 onEnter = function()
@@ -413,6 +419,7 @@ end
 
 ---@param garageInfo GarageConfig
 ---@param accessPoint AccessPoint
+---@return integer blip
 local function createBlips(garageInfo, accessPoint)
     local blip = AddBlipForCoord(accessPoint.coords.x, accessPoint.coords.y, accessPoint.coords.z)
     SetBlipSprite(blip, accessPoint.blip.sprite or 357)
@@ -423,15 +430,39 @@ local function createBlips(garageInfo, accessPoint)
     BeginTextCommandSetBlipName('STRING')
     AddTextComponentSubstringPlayerName(accessPoint.blip.name or garageInfo.label)
     EndTextCommandSetBlipName(blip)
+    return blip
 end
 
+---@param name string
+local function removeGarage(name)
+    local created = createdGarages[name]
+    if not created then return end
+
+    createdGarages[name] = nil
+    for i = 1, #created.zones do
+        created.zones[i].onExit()
+        created.zones[i]:remove()
+    end
+
+    for i = 1, #created.blips do
+        RemoveBlip(created.blips[i])
+    end
+end
+
+---@param name string
+---@param garage GarageConfig
 local function createGarage(name, garage)
+    removeGarage(name)
+
+    local created = { zones = {}, blips = {} }
+    createdGarages[name] = created
+
     local accessPoints = garage.accessPoints
     for i = 1, #accessPoints do
         local accessPoint = accessPoints[i]
 
         if accessPoint.blip then
-            createBlips(garage, accessPoint)
+            created.blips[#created.blips + 1] = createBlips(garage, accessPoint)
         end
 
         createZones(name, garage, accessPoint, i)
