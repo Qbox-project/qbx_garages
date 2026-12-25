@@ -1,5 +1,6 @@
 {
     "error": {
+        "no_space": "Teine sõiduk on koha hõivanud.",
         "no_access": "Teil ei ole sellele garaažile juurdepääsu",
         "no_vehicles": "Teil ei ole hetkel selles asukohas sõidukeid...",
         "not_impound": "Teie sõiduk ei ole arestimajas",
