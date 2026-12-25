@@ -9,6 +9,7 @@
         "not_enough": "Non hai abbastanza denaro",
         "vehicle_occupied": "Non puoi depositare questo veicolo perchè non è vuoto",
         "in_vehicle": "Sei già in un veicolo...",
+        "spawn_failed": "Qualcosa è andato storto durante lo spawn del veicolo",
         "spawn_in_progress": "Aspetta che il tuo veicolo venga consegnato..."
     },
     "success": {
@@ -26,6 +27,9 @@
     "info": {
         "car_e": "E - Apri Garage",
         "park_e": "E - Deposita Veicolo",
-        "impound_e": "E - Apri Dissequestro"
+        "impound_e": "E - Apri Dissequestro",
+        "car_radial": "Garage",
+        "park_radial": "Deposita",
+        "impound_radial": "Dissequestro"
     }
 }

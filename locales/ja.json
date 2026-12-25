@@ -9,6 +9,7 @@
         "not_enough": "お金が足りません",
         "vehicle_occupied": "車両が空でないため格納できません",
         "in_vehicle": "すでに車両に乗っています...",
+        "spawn_failed": "車両のスポーンに問題が発生しました",
         "spawn_in_progress": "車両が配送されるまでお待ちください..."
     },
     "success": {
@@ -26,6 +27,9 @@
     "info": {
         "car_e": "E - ガレージを開く",
         "park_e": "E - 車両を格納",
-        "impound_e": "E - インパウンドを開く"
+        "impound_e": "E - インパウンドを開く",
+        "car_radial": "ガレージ",
+        "park_radial": "格納",
+        "impound_radial": "インパウンド"
     }
 }

@@ -8,7 +8,9 @@
         "not_correct_type": "Te ei saa seda tüüpi sõidukit siin hoiustada",
         "not_enough": "Raha pole piisavalt",
         "vehicle_occupied": "Te ei saa seda sõidukit hoiustada, kuna see ei ole tühi",
-        "in_vehicle": "Te olete juba sõidukis..."
+        "in_vehicle": "Te olete juba sõidukis...",
+        "spawn_failed": "Sõiduki väljastamisel läks midagi valesti",
+        "spawn_in_progress": "Palun oodake, kuni teie sõiduk kohale toimetatakse..."
     },
     "success": {
         "vehicle_parked": "Sõiduk hoiustatud"
@@ -25,6 +27,9 @@
     "info": {
         "car_e": "E - Ava garaaž",
         "park_e": "E - Hoiusta sõiduk",
-        "impound_e": "E - Ava arestimaja"
+        "impound_e": "E - Ava arestimaja",
+        "car_radial": "Garaaž",
+        "park_radial": "Hoiusta",
+        "impound_radial": "Arestimaja"
     }
 }

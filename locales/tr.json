@@ -9,6 +9,7 @@
         "not_enough": "Yeterli paran yok",
         "vehicle_occupied": "Aracı park etmek için, içinde sadece sürücü olmalıdır",
         "in_vehicle": "Zaten bir araçtasınız...",
+        "spawn_failed": "Araç oluşturulurken bir sorun çıktı",
         "spawn_in_progress": "Lütfen aracının teslim edilmesini bekle..."
     },
     "success": {
@@ -26,6 +27,9 @@
     "info": {
         "car_e": "E - Garajı Aç",
         "park_e": "E - Aracı Park Et",
-        "impound_e": "E - Çekilen Araçlar"
+        "impound_e": "E - Çekilen Araçlar",
+        "car_radial": "Garaj",
+        "park_radial": "Park Et",
+        "impound_radial": "Çekilen Araçlar"
     }
 }

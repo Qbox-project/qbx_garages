@@ -8,7 +8,9 @@
         "not_correct_type": "Du kan inte lagra denna typ av fordon här",
         "not_enough": "Inte tillräckligt med pengar",
         "vehicle_occupied": "Du kan inte lagra detta fordon eftersom det inte är tomt",
-        "in_vehicle": "Du är redan i ett fordon..."
+        "in_vehicle": "Du är redan i ett fordon...",
+        "spawn_failed": "Något gick fel när fordonet skulle tas fram",
+        "spawn_in_progress": "Vänta tills ditt fordon har levererats..."
     },
     "success": {
         "vehicle_parked": "Fordon lagrat"
@@ -25,6 +27,9 @@
     "info": {
         "car_e": "E - Öppna garage",
         "park_e": "E - Lagra fordon",
-        "impound_e": "E - Öppna bilupplag"
+        "impound_e": "E - Öppna bilupplag",
+        "car_radial": "Garage",
+        "park_radial": "Parkera",
+        "impound_radial": "Bilupplag"
     }
 }

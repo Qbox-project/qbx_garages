@@ -8,7 +8,9 @@
         "not_correct_type": "Nie możesz przechowywać tego typu pojazdu tutaj",
         "not_enough": "Niewystarczająca ilość pieniędzy",
         "vehicle_occupied": "Nie możesz przechować tego pojazdu, ponieważ nie jest pusty",
-        "in_vehicle": "Już jesteś w pojeździe..."
+        "in_vehicle": "Już jesteś w pojeździe...",
+        "spawn_failed": "Coś poszło nie tak podczas tworzenia pojazdu",
+        "spawn_in_progress": "Poczekaj, aż Twój pojazd zostanie podstawiony..."
     },
     "success": {
         "vehicle_parked": "Pojazd przechowany"
@@ -25,6 +27,9 @@
     "info": {
         "car_e": "E - Otwórz garaż",
         "park_e": "E - Przechowaj pojazd",
-        "impound_e": "E - Otwórz parking policyjny"
+        "impound_e": "E - Otwórz parking policyjny",
+        "car_radial": "Garaż",
+        "park_radial": "Zaparkuj",
+        "impound_radial": "Parking policyjny"
     }
 }

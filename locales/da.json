@@ -8,7 +8,9 @@
         "not_correct_type": "Du kan ikke opbevare denne type køretøj her",
         "not_enough": "Ikke nok penge",
         "vehicle_occupied": "Du kan ikke opbevare dette køretøj, da det ikke er tomt",
-        "in_vehicle": "Du er allerede i et køretøj..."
+        "in_vehicle": "Du er allerede i et køretøj...",
+        "spawn_failed": "Noget gik galt, da køretøjet skulle spawnes",
+        "spawn_in_progress": "Vent venligst på, at dit køretøj bliver leveret..."
     },
     "success": {
         "vehicle_parked": "Køretøj opbevaret"
@@ -26,6 +28,9 @@
     "info": {
         "car_e": "E - Åbn garage",
         "park_e": "E - Opbevar køretøj",
-        "impound_e": "E - Åbn motorvej"
+        "impound_e": "E - Åbn motorvej",
+        "car_radial": "Garage",
+        "park_radial": "Parkér",
+        "impound_radial": "Beslaglagt"
     }
 }

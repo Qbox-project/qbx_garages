@@ -9,6 +9,7 @@
         "not_enough": "Dinheiro insuficiente",
         "vehicle_occupied": "Você não pode guardar este veículo pois ele não está vazio",
         "in_vehicle": "Você já está em um veículo...",
+        "spawn_failed": "Algo deu errado ao spawnar o veículo",
         "spawn_in_progress": "Por favor, aguarde enquanto seu veículo é entregue..."
     },
     "success": {
@@ -26,6 +27,9 @@
     "info": {
         "car_e": "E - Abrir Garagem",
         "park_e": "E - Guardar Veículo",
-        "impound_e": "E - Abrir Pátio"
+        "impound_e": "E - Abrir Pátio",
+        "car_radial": "Garagem",
+        "park_radial": "Guardar",
+        "impound_radial": "Pátio"
     }
 }

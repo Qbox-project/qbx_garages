@@ -8,7 +8,9 @@
         "not_correct_type": "Nu puteți stoca acest tip de vehicul aici",
         "not_enough": "Bani insuficienți",
         "vehicle_occupied": "Nu puteți stoca acest vehicul deoarece nu este gol",
-        "in_vehicle": "Deja sunteți într-un vehicul..."
+        "in_vehicle": "Deja sunteți într-un vehicul...",
+        "spawn_failed": "A apărut o problemă la generarea vehiculului",
+        "spawn_in_progress": "Vă rugăm să așteptați livrarea vehiculului..."
     },
     "success": {
         "vehicle_parked": "Vehicul stocat"
@@ -25,6 +27,9 @@
     "info": {
         "car_e": "E - Deschide garajul",
         "park_e": "E - Stocați vehiculul",
-        "impound_e": "E - Deschideți parcul auto"
+        "impound_e": "E - Deschideți parcul auto",
+        "car_radial": "Garaj",
+        "park_radial": "Stocați",
+        "impound_radial": "Parc auto"
     }
 }
