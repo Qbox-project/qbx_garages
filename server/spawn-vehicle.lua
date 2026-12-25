@@ -136,7 +136,7 @@ local function spawnVehicle(source, vehicleId, garageName, accessPointIndex)
     local warpPed = Config.warpInVehicle and GetPlayerPed(source)
     local success, netId, veh = pcall(qbx.spawnVehicle, {
         spawnSource = spawnCoords,
-        model = playerVehicle.props.model,
+        model = playerVehicle.modelName or playerVehicle.props.model,
         props = playerVehicle.props,
         warp = warpPed,
     })
