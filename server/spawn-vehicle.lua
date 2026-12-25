@@ -71,7 +71,7 @@ local function spawnVehicle(source, vehicleId, garageName, accessPointIndex)
     end
 
     local distanceBetweenPlayerAndAccessPoint = #(GetEntityCoords(GetPlayerPed(source)) - accessPoint.coords.xyz)
-    if distanceBetweenPlayerAndAccessPoint > 3 then
+    if distanceBetweenPlayerAndAccessPoint > (accessPoint.useRadius or 1) + 2 then
         logger.log({
             source = source,
             message = string.format(
