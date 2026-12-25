@@ -156,7 +156,7 @@ local function displayVehicleInfo(vehicle, garageName, garageInfo, accessPoint)
     if vehicle.state == VehicleState.OUT then
         if garageInfo.type == GarageType.DEPOT then
             options[#options + 1] = {
-                title = 'Take out',
+                title = locale('menu.take_out'),
                 icon = 'fa-truck-ramp-box',
                 description = ('$%s'):format(lib.math.groupdigits(vehicle.depotPrice)),
                 arrow = true,
