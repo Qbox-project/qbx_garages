@@ -327,7 +327,7 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
 
             local function clearInteraction()
                 if useRadial then
-                    lib.removeRadialItem(id)
+                    CreateThread(function() lib.removeRadialItem(id) end)
                     activeRadialItems[id] = nil
                 elseif shownAction then
                     lib.hideTextUI()
@@ -343,12 +343,14 @@ local function createZones(garageName, garage, accessPoint, accessPointIndex)
                 if not action then return end
                 if useRadial then
                     activeRadialItems[id] = true
-                    lib.addRadialItem({
-                        id = id,
-                        label = locale('info.' .. action .. '_radial'),
-                        icon = action == 'park' and 'square-parking' or 'warehouse',
-                        onSelect = selectAction,
-                    })
+                    CreateThread(function()
+                        lib.addRadialItem({
+                            id = id,
+                            label = locale('info.' .. action .. '_radial'),
+                            icon = action == 'park' and 'square-parking' or 'warehouse',
+                            onSelect = selectAction,
+                        })
+                    end)
                 else
                     lib.showTextUI(locale('info.' .. action .. '_e'))
                 end
