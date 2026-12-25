@@ -249,6 +249,7 @@ local function parkVehicle(vehicle, garageName)
             return
         end
 
+        local lockStatus = GetVehicleDoorLockStatus(vehicle)
         kickOutPeds(vehicle)
         SetVehicleDoorsLocked(vehicle, 2)
         Wait(1500)
@@ -256,6 +257,7 @@ local function parkVehicle(vehicle, garageName)
         if parked then
             exports.qbx_core:Notify(locale('success.vehicle_parked'), 'primary', 4500)
         else
+            SetVehicleDoorsLocked(vehicle, lockStatus)
             exports.qbx_core:Notify(locale('error.not_owned'), 'error', 5000)
         end
     else
