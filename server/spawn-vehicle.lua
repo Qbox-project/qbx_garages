@@ -170,7 +170,11 @@ local function spawnVehicle(source, vehicleId, garageName, accessPointIndex)
         end
     end
 
-    TriggerClientEvent('vehiclekeys:client:SetOwner', source, playerVehicle.props.plate)
+    if GetResourceState('qbx_vehiclekeys') == 'started' then
+        exports.qbx_vehiclekeys:GiveKeys(source, veh)
+    else
+        TriggerClientEvent('vehiclekeys:client:SetOwner', source, playerVehicle.props.plate)
+    end
 
     TriggerEvent('qbx_garages:server:vehicleSpawned', veh)
     return netId
