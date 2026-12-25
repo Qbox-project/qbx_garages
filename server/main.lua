@@ -182,6 +182,14 @@ local function getVehicleType(playerVehicle)
     end
 end
 
+---@param playerVehicle PlayerVehicle
+---@param garage GarageConfig
+---@return boolean
+local function isOfGarageType(playerVehicle, garage)
+    local vehicleType = getVehicleType(playerVehicle)
+    return vehicleType == garage.vehicleType or vehicleType ~= nil and garage.vehicleType == VehicleType.ALL
+end
+
 ---@param source number
 ---@param garageName string
 ---@return PlayerVehicle[]?
@@ -195,10 +203,9 @@ lib.callback.register('qbx_garages:server:getGarageVehicles', function(source, g
     local toSend = {}
     if not playerVehicles[1] then return end
 
-    local vehicleType = garage.vehicleType
     for _, vehicle in pairs(playerVehicles) do
         if not FindPlateOnServer(vehicle.props.plate) then
-            if vehicleType == getVehicleType(vehicle) then
+            if isOfGarageType(vehicle, garage) then
                 OverrideFreeDepotPriceForOutVehicle(vehicle)
                 toSend[#toSend + 1] = vehicle
             end
@@ -236,7 +243,7 @@ local function isParkable(source, vehicleId, garageName, vehicle)
     local playerVehicle = exports.qbx_vehicles:GetPlayerVehicle(vehicleId)
     if not playerVehicle then return false end
 
-    if getVehicleType(playerVehicle) ~= garage.vehicleType then
+    if not isOfGarageType(playerVehicle, garage) then
         return false
     end
     if playerVehicle.citizenid ~= player.PlayerData.citizenid then
