@@ -224,6 +224,13 @@ local function isParkable(source, vehicleId, garageName)
     return true
 end
 
+---@param vehicle number
+---@return integer?
+local function getVehicleId(vehicle)
+    -- Clients can write this state too
+    return math.tointeger(Entity(vehicle).state.vehicleid) or exports.qbx_vehicles:GetVehicleIdByPlate(GetVehicleNumberPlateText(vehicle))
+end
+
 ---@param source number
 ---@param netId any
 ---@return number?
@@ -278,7 +285,7 @@ lib.callback.register('qbx_garages:server:isParkable', function(source, garage, 
     local garageConfig = type(garage) == 'string' and Garages[garage]
     if not vehicle or not garageConfig or not isNearGarageDropPoint(vehicle, garageConfig) then return false end
 
-    local vehicleId = Entity(vehicle).state.vehicleid or exports.qbx_vehicles:GetVehicleIdByPlate(GetVehicleNumberPlateText(vehicle))
+    local vehicleId = getVehicleId(vehicle)
     if not isParkable(source, vehicleId, garage) then return false end
     parkingAuthorizations[source] = {vehicle = vehicle, garage = garage, expires = os.time() + 15}
     return true
@@ -304,11 +311,12 @@ lib.callback.register('qbx_garages:server:parkVehicle', function(source, netId, 
 
     parkingVehicles[vehicle] = true
     local success, parked = pcall(function()
-        local vehicleId = Entity(vehicle).state.vehicleid or exports.qbx_vehicles:GetVehicleIdByPlate(GetVehicleNumberPlateText(vehicle))
+        local vehicleId = getVehicleId(vehicle)
         if not isParkable(source, vehicleId, garage) then return false end
         if not GaragesHooks('parkVehicle', {source = source, vehicleId = vehicleId, vehicle = vehicle, garageName = garage}) then return false end
 
         local saved = exports.qbx_vehicles:SaveVehicle(vehicle, {
+            vehicleId = vehicleId,
             garage = garage,
             state = VehicleState.GARAGED,
             props = props
