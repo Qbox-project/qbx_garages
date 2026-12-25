@@ -273,6 +273,9 @@ local function getDrivenVehicle(source, netId)
     return vehicle
 end
 
+-- Clients measure from the driver's seat, but the server only knows the centre of a vehicle
+local maxSeatDistance = 100.0
+
 ---@param vehicle number
 ---@param garage GarageConfig
 ---@return boolean
@@ -283,7 +286,7 @@ local function isNearGarageDropPoint(vehicle, garage)
         local dropPoint = accessPoint.dropPoint or accessPoint.spawn or accessPoint.coords
         local hasDropPoint = accessPoint.dropPoint or accessPoint.spawn
         local radius = hasDropPoint and accessPoint.dropUseRadius or accessPoint.useRadius
-        if #(vehicleCoords - dropPoint.xyz) <= (radius or 1.5) + 1.0 then
+        if #(vehicleCoords - dropPoint.xyz) <= (radius or 1.5) + maxSeatDistance then
             return true
         end
     end
@@ -326,7 +329,7 @@ lib.callback.register('qbx_garages:server:parkVehicle', function(source, netId, 
     local vehicle = NetworkGetEntityFromNetworkId(netId)
     if vehicle ~= authorization.vehicle or not DoesEntityExist(vehicle) or parkingVehicles[vehicle] then return false end
     local ped = GetPlayerPed(source)
-    if ped <= 0 or #(GetEntityCoords(ped) - GetEntityCoords(vehicle)) > 10.0 then return false end
+    if ped <= 0 or #(GetEntityCoords(ped) - GetEntityCoords(vehicle)) > maxSeatDistance then return false end
     if GetEntityRoutingBucket(vehicle) ~= GetPlayerRoutingBucket(source) then return false end
 
     local garageConfig = type(garage) == 'string' and Garages[garage]
