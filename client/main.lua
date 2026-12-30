@@ -205,7 +205,7 @@ local function openGarageMenu(garageName, garageInfo, accessPoint)
     ---@type PlayerVehicle[]?
     local vehicleEntities = lib.callback.await('qbx_garages:server:getGarageVehicles', false, garageName)
 
-    if not vehicleEntities then
+    if not vehicleEntities or not vehicleEntities[1] then
         exports.qbx_core:Notify(locale('error.no_vehicles'), 'error')
         return
     end
